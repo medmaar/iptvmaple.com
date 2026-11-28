@@ -17,5 +17,5 @@ Static website for IPTV Maple. Plain HTML, CSS and JavaScript, no build step.
 - Forms open the visitor's email app with the request filled in (no server needed).
 
 ## Deploy
-Every push to `main` deploys to GitHub Pages via `.github/workflows/pages.yml`.
-The `CNAME` file points the site at `iptvmaple.com`.
+Hosted on Cloudflare Pages, connected to this repo. Every push to `main` deploys automatically.
+Build settings: no build command, output directory `/` (the repo root).
