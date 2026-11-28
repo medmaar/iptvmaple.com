@@ -43,9 +43,10 @@ p{margin:0 0 1em}
 .topbar{background:var(--night);color:#C9D0DE;font-size:.86rem;text-align:center;padding:8px 16px}
 .topbar strong{color:#fff}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.35rem;text-decoration:none!important}
-.brand img{width:38px;height:38px}
+.brand img{height:60px;width:auto}
+.site-footer .brand img{height:60px}
 .brand span b{color:var(--red)}
 .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 .nav-links a{color:var(--ink-2);font-weight:600;font-size:.96rem}
@@ -241,7 +242,7 @@ p{margin:0 0 1em}
 @media (max-width:900px){
   .nav-links,.nav-cta .btn-ghost{display:none}
   .menu-toggle{display:block}
-  .site-header.open .nav-links{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:16px 20px 24px;border-bottom:1px solid var(--line);gap:16px;box-shadow:var(--shadow)}
+  .site-header.open .nav-links{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:#fff;padding:16px 20px 24px;border-bottom:1px solid var(--line);gap:16px;box-shadow:var(--shadow)}
   .hero-grid,.sports,.reseller,.form-wrap{grid-template-columns:1fr}
   .hero{padding:64px 0 110px}
   .tv{max-width:520px}
@@ -257,7 +258,7 @@ p{margin:0 0 1em}
   .container{padding:0 16px}
   .plans,.regions,.sport-list,.footer-grid,.form .row{grid-template-columns:1fr}
   .nav-cta .btn-primary{padding:9px 14px;font-size:.85rem}
-  .brand{font-size:1.15rem}
+  .brand img{height:44px}
   .cta-band{padding:48px 22px}
   .stat b{font-size:1.6rem}
   .device-tabs{display:grid;grid-template-columns:repeat(4,1fr);width:100%;border-radius:14px}
