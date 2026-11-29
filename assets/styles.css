@@ -333,3 +333,86 @@ p{margin:0 0 1em}
   .form{padding:24px}
   .why{flex-direction:column;gap:10px}
 }
+
+/* =====================================================================
+   Gradient system: every accent on the site uses these, never a flat red
+   ===================================================================== */
+:root{
+  --grad:linear-gradient(135deg,#FF5A6E 0%,#E5182F 45%,#9E0B1E 100%);
+  --grad-h:linear-gradient(90deg,#FF5A6E,#E5182F 50%,#FF8A5B);
+  --grad-text:linear-gradient(90deg,#FF6B7D,#E5182F 40%,#FF8A5B 70%,#FF6B7D);
+  --grad-soft:linear-gradient(135deg,rgba(255,90,110,.18),rgba(229,24,47,.08) 60%,rgba(158,11,30,.16));
+  --grad-border:linear-gradient(140deg,rgba(255,90,110,.9),rgba(229,24,47,.15) 45%,rgba(255,138,91,.7));
+  --grad-surface:linear-gradient(160deg,#1A1E28 0%,#12151C 60%,#150F14 100%);
+  --grad-bg:radial-gradient(900px 420px at 100% 0%,rgba(229,24,47,.10),transparent 65%),radial-gradient(800px 400px at 0% 100%,rgba(255,138,91,.05),transparent 65%),linear-gradient(180deg,#08090D,#0B0C12);
+  --grad-bg-2:radial-gradient(900px 420px at 0% 0%,rgba(229,24,47,.12),transparent 65%),radial-gradient(800px 400px at 100% 100%,rgba(229,24,47,.08),transparent 65%),linear-gradient(180deg,#0E1017,#0A0B10);
+}
+body{background:linear-gradient(180deg,#08090D,#0A0B10)}
+.section{background:var(--grad-bg)}
+.section.alt{background:var(--grad-bg-2)}
+.section.dark{background:radial-gradient(700px 380px at 85% 0%,rgba(229,24,47,.22),transparent 70%),radial-gradient(600px 340px at 0% 100%,rgba(255,138,91,.10),transparent 70%),linear-gradient(180deg,#100C12,#0B0C12)}
+/* hairline gradient dividers between sections */
+.section + .section::after,.stats + .section::after{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(229,24,47,.55),transparent)}
+.section.alt,.section.dark{border-color:transparent}
+
+/* headings: gradient highlight on every section title */
+h1 em,h2 em,.section-head h2 em,.hero h1 em{font-style:normal;background:var(--grad-text);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+
+/* labels */
+.eyebrow{background:var(--grad-soft);border:1px solid transparent;background-clip:padding-box;position:relative}
+.eyebrow{background:var(--grad-soft) padding-box,var(--grad-border) border-box}
+.eyebrow::before{background:var(--grad)}
+.topbar{background:var(--grad-h);background-size:200% 100%;animation:shine 10s linear infinite}
+
+/* buttons */
+.btn-primary{background:var(--grad);background-size:150% 150%;transition:background-position .4s,transform .2s var(--ease),box-shadow .2s}
+.btn-primary:hover{background-position:100% 100%}
+.btn-ghost{background:linear-gradient(#0E1016,#0E1016) padding-box,var(--grad-border) border-box;border:1px solid transparent}
+.btn-ghost:hover{background:var(--grad-soft) padding-box,var(--grad) border-box;border-color:transparent}
+.btn-light{background:linear-gradient(180deg,#fff,#FFE9EC);color:#C8102E}
+.cta-band .btn-ghost{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15)) padding-box,linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.25)) border-box}
+
+/* nav */
+.nav-links a::after{background:var(--grad-h)}
+
+/* cards: gradient surface + gradient border on hover */
+.card,.step,.why,.region,.plan,.cmp,.faq details,.sport-list div,.chip,.form,.reseller,.guide-tabs a,.pay span{background:var(--grad-surface) padding-box,linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 50%,rgba(229,24,47,.18)) border-box;border:1px solid transparent}
+.card:hover,.step:hover,.why:hover,.region:hover,.plan:hover,.sport-list div:hover,.chip:hover,.faq details[open],.guide-tabs a:hover{background:var(--grad-surface) padding-box,var(--grad-border) border-box;border-color:transparent}
+.plan.featured,.cmp.us{background:linear-gradient(170deg,#2A121B,#14141B 55%,#1A1016) padding-box,var(--grad-border) border-box}
+.reseller{background:radial-gradient(600px 300px at 100% 50%,rgba(229,24,47,.18),transparent 70%) padding-box,var(--grad-surface) padding-box,var(--grad-border) border-box}
+
+/* icons, numbers, ticks */
+.card .icon,.contact-list .icon{background:var(--grad-soft) padding-box,var(--grad-border) border-box;border:1px solid transparent}
+.card:hover .icon{background:var(--grad);color:#fff}
+.step::before,.device-tabs button[aria-selected=true],.plan .ribbon,.cmp.us li .ic,.tv-live,.tv-progress i,.hero-points li::before{background-image:var(--grad)}
+.hero-points li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat,var(--grad)}
+.price .amt,.stat b,.why .num,.sport-cta .big{background:linear-gradient(180deg,#FFFFFF 30%,#FFB3BC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan.featured .price .amt,.why .num{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sport-cta .big small{-webkit-text-fill-color:rgba(255,255,255,.85)}
+.per-month{background:linear-gradient(90deg,#4BE38D,#2BC0A0);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.plan li::before,.prose li::marker{color:#FF5A6E}
+.region h3::before{background:var(--grad)}
+.device-tabs,.stats-grid{background:linear-gradient(160deg,rgba(26,30,40,.9),rgba(18,21,28,.9)) padding-box,linear-gradient(160deg,rgba(255,255,255,.16),rgba(229,24,47,.3)) border-box;border:1px solid transparent}
+
+/* bands */
+.sport-cta,.cta-band{background:radial-gradient(circle at 20% 0%,#FF6B7D,transparent 55%),linear-gradient(135deg,#E5182F,#8E0A1C 60%,#3E050D);background-size:100% 100%,200% 200%;animation:bandshift 12s ease-in-out infinite}
+@keyframes bandshift{0%,100%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}}
+.note{background:var(--grad-soft);border:0;border-left:4px solid;border-image:var(--grad) 1}
+
+/* footer + page heroes */
+.site-footer{background:radial-gradient(800px 300px at 50% 0%,rgba(229,24,47,.12),transparent 70%),linear-gradient(180deg,#0B0C12,#060709)}
+.site-footer::before{background:var(--grad-h)}
+.page-hero{background:radial-gradient(800px 380px at 50% 0%,rgba(229,24,47,.32),transparent 70%),radial-gradient(500px 260px at 90% 100%,rgba(255,138,91,.10),transparent 70%),linear-gradient(180deg,#0B0A0F,#08090D)}
+.page-hero{border-bottom:0}
+.page-hero::after{content:"";position:absolute;bottom:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(229,24,47,.6),transparent)}
+
+/* form fields */
+.form input:focus,.form select:focus,.form textarea:focus{border-color:#FF5A6E}
+
+/* scrollbar */
+html{scrollbar-color:#E5182F #0B0C12}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0B0C12}::-webkit-scrollbar-thumb{background:var(--grad);border-radius:10px}
+/* opaque base under translucent gradient fills so border gradients stay a thin edge */
+.eyebrow{background:var(--grad-soft) padding-box,linear-gradient(#0F1117,#0F1117) padding-box,var(--grad-border) border-box;color:#FF6B7D}
+.card .icon,.contact-list .icon{background:var(--grad-soft) padding-box,linear-gradient(#14161E,#14161E) padding-box,var(--grad-border) border-box;color:#FF6B7D}
+.card:hover .icon{background:var(--grad) padding-box,var(--grad) border-box;color:#fff}
