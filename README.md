@@ -11,7 +11,7 @@ Static website for IPTV Maple. Plain HTML, CSS and JavaScript, no build step.
 - `404.html`
 
 ## Editing common things
-- **Prices**: `PRICES` at the top of `assets/main.js` (also the "$18" mentions in `index.html`).
+- **Prices**: `PRICES` at the top of `assets/main.js` (1 to 10 devices). The "from $9" mentions live in `index.html`.
 - **Support email**: search for `support@iptvmaple.com`.
 - **Colours**: CSS variables at the top of `assets/styles.css`.
 - Forms open the visitor's email app with the request filled in (no server needed).
